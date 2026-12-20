@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <title>অর্ডার খাতা</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="অর্ডার খাতা">
+          <span class="brand-mark">অ</span>
+          <span>অর্ডার খাতা</span>
+        </a>
+        <nav class="nav" aria-label="প্রধান মেনু">
+          <button class="nav-item active" data-view="orders"><span class="nav-icon">⌂</span><span>সকল অর্ডার</span></button>
+          <button class="nav-item" data-view="due"><span class="nav-icon">৳</span><span>বাকি হিসাব</span></button>
+          <button class="nav-item" data-view="customers"><span class="nav-icon">♙</span><span>গ্রাহক তালিকা</span></button>
+        </nav>
+        <button class="sidebar-add" id="sidebarAdd">+ নতুন অর্ডার</button>
+        <div class="sidebar-foot">
+          <span class="avatar">মি</span>
+          <div><strong>মিরা স্টোর</strong><small>লোকাল দোকান</small></div>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <button class="menu-button" id="menuButton" aria-label="মেনু">☰</button>
+          <div><p class="eyebrow" id="todayLabel"></p><h1 id="pageTitle">সকল অর্ডার</h1></div>
+          <button class="primary-button" id="addOrderButton"><span>＋</span> নতুন অর্ডার</button>
+        </header>
+        <section class="stats" aria-label="হিসাবের সারাংশ">
+          <article class="stat-card"><div class="stat-icon green">৳</div><div><p>মোট বিক্রয়</p><strong id="totalSales">৳0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon blue">✓</div><div><p>পরিশোধিত</p><strong id="totalPaid">৳0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon coral">!</div><div><p>মোট বাকি</p><strong id="totalDue">৳0</strong></div></article>
+        </section>
+        <section class="content-card">
+          <div class="toolbar">
+            <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="নাম বা মোবাইল দিয়ে খুঁজুন" /></div>
+            <select id="statusFilter" aria-label="অর্ডারের অবস্থা">
+              <option value="all">সকল অবস্থা</option><option value="due">বাকি আছে</option><option value="paid">পরিশোধিত</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>গ্রাহক</th><th>তারিখ</th><th>মোট বিল</th><th>দেওয়া</th><th>বাকি</th><th>অবস্থা</th><th><span class="sr-only">অ্যাকশন</span></th></tr></thead>
+              <tbody id="orderTable"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="emptyState" hidden><div class="empty-icon">খ</div><h2>কোনো অর্ডার নেই</h2><p>নতুন অর্ডার যোগ করে হিসাব রাখা শুরু করুন।</p></div>
+        </section>
+      </main>
+    </div>
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header"><div><p class="eyebrow">অর্ডারের বিবরণ</p><h2 id="modalTitle">নতুন অর্ডার</h2></div><button class="icon-button" id="closeModal" aria-label="বন্ধ করুন">×</button></div>
+        <form id="orderForm">
+          <input type="hidden" id="orderId" />
+          <div class="form-grid">
+            <label>গ্রাহকের নাম<input id="customerName" type="text" placeholder="যেমন: রহিমা বেগম" required /></label>
+            <label>মোবাইল নম্বর<input id="customerPhone" type="tel" placeholder="01700-000000" /></label>
+            <label>তারিখ<input id="orderDate" type="date" required /></label>
+            <label>মোট বিল<input id="totalAmount" type="number" min="0" step="1" placeholder="0" required /></label>
+            <label>পরিশোধিত<input id="paidAmount" type="number" min="0" step="1" placeholder="0" required /></label>
+            <label>নোট<input id="orderNote" type="text" placeholder="পণ্য বা বিশেষ মন্তব্য" /></label>
+          </div>
+          <div class="due-preview"><span>বাকি থাকবে</span><strong id="duePreview">৳0</strong></div>
+          <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">বাতিল</button><button type="submit" class="primary-button">সংরক্ষণ করুন</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
